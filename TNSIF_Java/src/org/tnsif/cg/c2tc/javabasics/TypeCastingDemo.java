@@ -19,7 +19,7 @@ public static void main(String[] args) {
 		 
 		double finalAmount= totalPrice-ronundedDiscount;
 		
-		System.out.println("Online Shopping Summary");
+		System.out.println("Online Shopping Summary");	
 		System.out.println("Items Bought: "+quantity);
 		System.out.println("Price per item: "+pricePerItem);
 		System.out.println("Total price: "+totalPrice);
