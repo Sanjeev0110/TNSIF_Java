@@ -13,7 +13,7 @@ class LoanAmount extends BankAccount1 //Sub class
 {
 	double calculateInterest(double loanAmount,double rate)
 	{
-		return loanAmount*rate/100;
+		return loanAmount*rate/100; 
 	}
 }
 
