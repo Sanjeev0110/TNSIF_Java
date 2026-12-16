@@ -10,7 +10,7 @@ public class AdvancedScannerMethod {
 		Scanner record = new Scanner("ACC1001,Ravi Kumar,45250.75");
 		record.useDelimiter(",");
 		String accNo = record.next();
-		String name = record.next();
+		String name = record.next();    
 		double balance = record.nextDouble();
 
 		System.out.println("Account : " + accNo);
@@ -73,8 +73,28 @@ public class AdvancedScannerMethod {
 		}
 
 		record.close();
-		statement.close();
+		statement.close();            
 		sms.close();
 	}
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
