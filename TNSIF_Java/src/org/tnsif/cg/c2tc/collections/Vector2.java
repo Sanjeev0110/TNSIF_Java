@@ -16,7 +16,7 @@ public class Vector2 {
                 System.out.println("Thread 1 added " + i);
             }
         });
-
+         
         // Thread 2 → Removing elements
         Thread thread2 = new Thread(() -> {
             for (int i = 1; i < 5; i++) {
