@@ -17,16 +17,17 @@ public class PostgresTableCreation {
          Class.forName("org.postgresql.Driver");//The forName method is used to dynamically load the PostgreSQL JDBC driver class (org.postgresql.Driver) at runtime
          c = DriverManager
             .getConnection("jdbc:postgresql://localhost:5432/postgres",
-            "postgres", "root");
+            "postgres", "0110");
          System.out.println("Opened database successfully");
 
          stmt = c.createStatement();//createStatement() method is part of the Connection class, and it creates an object of type Statement. This Statement object is what you use to send SQL queries (commands) to the database.
          String sql = "CREATE TABLE COMPANY " +
-            "(ID INT PRIMARY KEY     NOT NULL," +
-            " NAME           TEXT    NOT NULL, " +
-            " AGE            INT     NOT NULL, " +
-            " ADDRESS        CHAR(50), " +
-            " SALARY         REAL)";
+        		   "(ID INT PRIMARY KEY     NOT NULL," +
+        		   " NAME           TEXT    NOT NULL, " +
+        		   " AGE            INT     NOT NULL, " +
+        		   " ADDRESS        CHAR(50), " +
+        		   " SALARY         REAL)";
+
          stmt.executeUpdate(sql);//used to execute the SQL command stored in the sql variable-> SQL query defined earlier to create the COMPANY table in the database.
          stmt.close();
          c.close();//Closes both the Statement object and the Connection to release the resources and disconnect from the database.

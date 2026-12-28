@@ -12,11 +12,11 @@ public class PostgresJDBC { // This class contains the main method and the logic
 		//localhost refers to the local machine, 5432 is the default port for PostgreSQL, and postgres is the database name.
 		    String jdbcUrl = "jdbc:postgresql://localhost:5432/postgres";
 	        String username = "postgres";//The PostgreSQL username, in this case, postgres
-	        String password = "root";//The password for the PostgreSQL user (root in this case).
+	        String password = "0110";//The password for the PostgreSQL user (root in this case).
 
 //try-with-resources: This ensures the Connection object (conn) is automatically closed after usage, which is good for resource management.
 	        try (Connection conn = DriverManager.getConnection(
-	                "jdbc:postgresql://127.0.0.1:5432/postgres", "postgres", "root")) {
+	                "jdbc:postgresql://127.0.0.1:5432/postgres", "postgres", "0110")) {
 
 	            if (conn != null) {
 	                System.out.println("Connected to the database!");
@@ -28,7 +28,7 @@ public class PostgresJDBC { // This class contains the main method and the logic
 	            System.err.format("SQL State: %s\n%s", e.getSQLState(), e.getMessage());
 	        } catch (Exception e) {
 	            e.printStackTrace();
+	        }
+	}
 
-	}
-	}
 }
