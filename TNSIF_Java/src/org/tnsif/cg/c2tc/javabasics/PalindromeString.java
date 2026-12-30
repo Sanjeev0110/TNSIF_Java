@@ -1,17 +1,23 @@
 package org.tnsif.cg.c2tc.javabasics;
 
+import java.util.Scanner;
+
 public class PalindromeString {
     public static void main(String[] args) {
-        String s = "A man, a plan, a canal: Panama";
-        String t = s.toLowerCase().replaceAll("[^a-z0-9]", "");
-        boolean palindrome = true;
-        for (int i = 0, j = t.length() - 1; i < j; i++, j--) {
-            if (t.charAt(i) != t.charAt(j)) {
-                palindrome = false;
-                break;
-            }
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine().toLowerCase();
+
+        String rev = "";
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev = rev + s.charAt(i);
         }
-        System.out.println(palindrome); // true
+
+        if (s.equals(rev)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not a palindrome");
+        }
     }
 }
 

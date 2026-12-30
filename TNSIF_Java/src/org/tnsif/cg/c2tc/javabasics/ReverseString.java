@@ -1,15 +1,18 @@
 package org.tnsif.cg.c2tc.javabasics;
 
+import java.util.Scanner;
+
 public class ReverseString {
     public static void main(String[] args) {
-        String s = "Hello";
-        char[] c = s.toCharArray();
-        for (int i = 0, j = c.length - 1; i < j; i++, j--) {
-            char t = c[i];
-            c[i] = c[j];
-            c[j] = t;
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+
+        String rev = "";
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev = rev + s.charAt(i);
         }
-        System.out.println(new String(c)); // olleH
+        System.out.println("Reversed: " + rev);
     }
 }
 

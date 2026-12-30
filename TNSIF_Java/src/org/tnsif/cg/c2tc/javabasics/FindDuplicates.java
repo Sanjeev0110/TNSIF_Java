@@ -1,20 +1,29 @@
 package org.tnsif.cg.c2tc.javabasics;
 
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.Scanner;
 
 public class FindDuplicates {
     public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 2, 4, 1, 2};
-        Set<Integer> seen = new HashSet<>();
-        Set<Integer> duplicates = new LinkedHashSet<>();
-        for (int x : arr) {
-            if (!seen.add(x)) {
-                duplicates.add(x);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter size: ");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println("Duplicates:");
+        for (int i = 0; i < n; i++) {
+            int before = 0;
+            for (int j = 0; j < i; j++) {
+                if (arr[j] == arr[i]) {
+                    before++;
+                }
+            }
+            if (before == 1) { // second time seen, so print only once
+                System.out.println(arr[i]);
             }
         }
-        System.out.println(duplicates); // [2, 1]
     }
 }
-

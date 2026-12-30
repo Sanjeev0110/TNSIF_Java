@@ -1,17 +1,25 @@
 package org.tnsif.cg.c2tc.javabasics;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.Scanner;
 
 public class CharFrequency {
     public static void main(String[] args) {
-        String s = "AaBbA";
-        Map<Character, Integer> freq = new LinkedHashMap<>();
-        for (char c : s.toCharArray()) {
-            freq.merge(c, 1, Integer::sum);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+
+        int[] count = new int[65536]; // one slot for every char value
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i)]++;
         }
-        System.out.println(freq); // {A=2, a=1, B=1, b=1}
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (count[c] > 0) {
+                System.out.println(c + " = " + count[c]);
+                count[c] = 0; // don't print it again
+            }
+        }
     }
 }
-
 

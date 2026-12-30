@@ -1,20 +1,21 @@
 package org.tnsif.cg.c2tc.javabasics;
 
 public class Singleton {
-    private Singleton() { }
+    private static Singleton instance;
 
-    private static class Holder {
-        private static final Singleton INSTANCE = new Singleton();
+    private Singleton() {
     }
 
-    public static Singleton getInstance() {
-        return Holder.INSTANCE;
+    public static synchronized Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
     }
 
     public static void main(String[] args) {
-        System.out.println(Singleton.getInstance() == Singleton.getInstance()); // true
+        Singleton a = Singleton.getInstance();
+        Singleton b = Singleton.getInstance();
+        System.out.println(a == b); // true
     }
 }
-
-
-

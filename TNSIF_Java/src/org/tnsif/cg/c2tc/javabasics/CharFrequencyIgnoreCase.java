@@ -1,15 +1,25 @@
 package org.tnsif.cg.c2tc.javabasics;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.Scanner;
 
 public class CharFrequencyIgnoreCase {
     public static void main(String[] args) {
-        String s = "AaBbA";
-        Map<Character, Integer> freq = new LinkedHashMap<>();
-        for (char c : s.toCharArray()) {
-            freq.merge(Character.toLowerCase(c), 1, Integer::sum);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine().toLowerCase();
+
+        int[] count = new int[65536];
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i)]++;
         }
-        System.out.println(freq); // {a=3, b=2}
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (count[c] > 0) {
+                System.out.println(c + " = " + count[c]);
+                count[c] = 0;
+            }
+        }
     }
 }
+
