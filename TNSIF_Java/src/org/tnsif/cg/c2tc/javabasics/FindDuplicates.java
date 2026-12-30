@@ -17,3 +17,4 @@ public class FindDuplicates {
         System.out.println(duplicates); // [2, 1]
     }
 }
+

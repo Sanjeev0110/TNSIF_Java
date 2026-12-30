@@ -15,3 +15,6 @@ public class Singleton {
         System.out.println(Singleton.getInstance() == Singleton.getInstance()); // true
     }
 }
+
+
+

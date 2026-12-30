@@ -13,7 +13,7 @@ public class VariableDemo {
 	
 
 	public static void main(String[] args) {
-		VariableDemo obj=new VariableDemo();
+		VariableDemo obj=new VariableDemo();    
 		System.out.println(obj.price);
 		obj.print();
 		System.out.println(message);

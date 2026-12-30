@@ -11,3 +11,4 @@ public class PalindromeNumber {
         System.out.println(num >= 0 && rev == num); // true
     }
 }
+
